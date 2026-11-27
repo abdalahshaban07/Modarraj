@@ -1,38 +1,28 @@
 {
-  "name": "sports-blog",
-  "version": "0.0.0",
-  "private": true,
-  "scripts": {
-    "start": "nodemon app"
-  },
-  "dependencies": {
-    "body-parser": "^1.18.3",
-    "connect-flash": "^0.1.1",
-    "cookie-parser": "~1.4.3",
-    "debug": "~2.6.9",
-    "express": "~4.16.0",
-    "express-messages": "^1.0.1",
-    "express-messages-bootstrap": "^1.0.0-rc1",
-    "express-session": "^1.15.6",
-    "express-validator": "^5.3.1",
-    "http-errors": "~1.6.2",
-    "moment": "^2.24.0",
-    "mongoose": "^5.4.20",
-    "morgan": "~1.9.0",
-    "pug": "2.0.0-beta11"
-  },
-  "main": "app.js",
-  "devDependencies": {},
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/abdalahshaban/Sports-Blog.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/abdalahshaban/Sports-Blog/issues"
-  },
-  "homepage": "https://github.com/abdalahshaban/Sports-Blog#readme",
-  "description": ""
+ "name": "modarraj",
+ "private": true,
+ "version": "1.0.0",
+ "type": "module",
+ "scripts": {
+  "dev": "vite",
+  "build": "tsc --noEmit && vite build",
+  "preview": "vite preview",
+  "test": "vitest run --exclude src/rules.test.ts",
+  "test:rules": "firebase emulators:exec --only firestore --project modarraj-rules \"vitest run src/rules.test.ts\""
+ },
+ "dependencies": {
+  "firebase": "^11.10.0",
+  "react": "^18.3.1",
+  "react-dom": "^18.3.1"
+ },
+ "devDependencies": {
+  "@firebase/rules-unit-testing": "^4.0.1",
+  "@types/react": "^18.3.12",
+  "@types/react-dom": "^18.3.1",
+  "@vitejs/plugin-react": "^4.3.4",
+  "firebase-tools": "^13.35.1",
+  "typescript": "^5.6.3",
+  "vite": "^5.4.11",
+  "vitest": "^2.1.8"
+ }
 }

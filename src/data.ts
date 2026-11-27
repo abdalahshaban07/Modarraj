@@ -1,0 +1,43 @@
+import court from './img/court.webp';
+import football from './img/football.webp';
+import locker from './img/locker.webp';
+import lane from './img/lane.webp';
+import worlds from './img/worlds.webp';
+
+export interface Category { id: string; ar: string; en: string }
+export interface Comment { id: string; subject: string; body: string; author: string; email: string; at: number }
+export interface Article { id: string; title: string; subtitle: string; category: string; body: string; author: string; at: number; image: string; comments: Comment[] }
+export const covers = { court, football, locker, lane, worlds };
+export type CoverKey = keyof typeof covers;
+
+export const seedCategories: Category[] = [
+  { id: 'football', ar: 'كرة قدم', en: 'Football' }, { id: 'basketball', ar: 'كرة سلة', en: 'Basketball' },
+  { id: 'running', ar: 'جري', en: 'Running' }, { id: 'culture', ar: 'ثقافة رياضية', en: 'Sports culture' },
+];
+const d = (n: number) => Date.now() - n * 86400000;
+// Original sample editorial content for the portfolio. Not reports of real events.
+export const seedArticles = (): Article[] => [
+  { id: 'a1', title: 'أبعد من النتيجة', subtitle: 'ليه الحكاية داخل الملعب أهم من الأرقام', category: 'football', author: 'هدى ناجي', at: d(1), image: 'football',
+    body: 'النتيجة بتتنسي بعد أسبوع، لكن اللحظة اللي بنفتكرها هي التمريرة اللي محدش توقعها.\n\nفي كل مباراة فيه تفاصيل صغيرة بتحدد الحكاية: وقفة مدافع، نظرة حارس، جمهور بيغني قبل ما الفريق يدخل.\n\nالمقال ده بيحاول يرجّع الانتباه للحاجات اللي مش بتظهر في جدول الترتيب.', comments: [] },
+  { id: 'a2', title: 'Space is part of the game', subtitle: 'How basketball teams read an empty court', category: 'basketball', author: 'Omar Khaled', at: d(3), image: 'court',
+    body: 'Spacing is the quiet language of modern basketball. Five players, one court, and the best teams treat empty floor as an asset.\n\nWhen the weak side is clear, the passing lane opens before anyone moves. That is why coaches obsess over where players stand when they do not have the ball.\n\nThis sample piece walks through three simple spacing ideas that any amateur team can try this week.',
+    comments: [{ id: 'c1', subject: 'Great read', body: 'Spacing drills changed our Thursday games.', author: 'Mina', email: 'mina@example.com', at: d(2) }] },
+  { id: 'a3', title: 'أول عشرة كيلو', subtitle: 'دليل مبتدئ لجري من غير إصابات', category: 'running', author: 'ياسمين رأفت', at: d(4), image: 'lane',
+    body: 'ابدأ ببطء. فعلاً. الجسم محتاج أسابيع يتعود، مش أيام.\n\nجري 20 دقيقة تلات مرات في الأسبوع أفضل من ساعة واحدة وبعدها أسبوع راحة إجبارية.\n\nاستثمر في حذاء مناسب، واسمع جسمك لما يقولك كفاية.', comments: [] },
+  { id: 'a4', title: 'Locker room stories', subtitle: 'The rituals athletes keep before every match', category: 'culture', author: 'Karim Adel', at: d(6), image: 'locker',
+    body: 'Every locker room has its rituals: the same bench, the same song, the same order of tying laces.\n\nSports psychologists say ritual reduces uncertainty. When everything outside is unpredictable, a small habit gives the mind something to hold on to.\n\nWe asked a few amateur players about theirs.', comments: [] },
+  { id: 'a5', title: 'مدرجات الصبح', subtitle: 'ماراثون الحي وجمهور ما بيعرفش حد', category: 'culture', author: 'هدى ناجي', at: d(8), image: 'worlds',
+    body: 'الساعة سبعة الصبح وفيه ناس واقفة على الرصيف بتصقف لناس ما تعرفهمش.\n\nالجري الجماعي بيعمل حاجة غريبة: بيحوّل الشارع لمدرج، والغريب لمشجّع.', comments: [] },
+  { id: 'a6', title: 'The second half', subtitle: 'Why late goals feel different', category: 'football', author: 'Omar Khaled', at: d(11), image: 'football',
+    body: 'A goal in the 90th minute is the same one point on the scoreboard, but not in the stomach.\n\nFatigue, tension and the clock stack the emotional weight on every touch.\n\nHere is how coaches prepare teams to stay calm when the minutes run out.', comments: [] },
+];
+
+export const dict = {
+  ar: { brand: 'مدرّج', tagline: 'أفكار. لعب. منظور.', home: 'الرئيسية', categories: 'الأقسام', manage: 'الإدارة', all: 'الكل', search: 'دوّر في المقالات', read: 'اقرأ المقال', by: 'بقلم', comments: 'التعليقات', addComment: 'أضف تعليق',
+    subject: 'الموضوع', body: 'التعليق', author: 'الاسم', email: 'البريد', send: 'أرسل', noComments: 'لسه مفيش تعليقات', newArticle: 'مقال جديد', title: 'العنوان', subtitle: 'عنوان فرعي', category: 'القسم', text: 'النص', image: 'الغلاف', save: 'احفظ', cancel: 'إلغاء', edit: 'تعديل', delete: 'حذف',
+    confirm: 'متأكد؟', empty: 'مفيش مقالات', newCategory: 'قسم جديد', nameAr: 'الاسم بالعربي', nameEn: 'الاسم بالإنجليزي', add: 'أضف', back: 'رجوع', articles: 'المقالات', min: 'دقيقة قراءة', required: 'العنوان والنص مطلوبين', backup: 'نسخة احتياطية', restore: 'استرجاع', local: 'المحتوى محفوظ على جهازك، ومفيش خادم', notFound: 'المقال مش موجود', catInUse: 'القسم عليه مقالات، انقلها الأول', badFile: 'الملف مش صالح', commentRequired: 'الاسم والتعليق مطلوبين', featured: 'قصة الغلاف', latest: 'أحدث الحكايات', live: 'مباشر', ft: 'انتهت', matchCenter: 'مركز المباريات', goal: 'هدف', yellow: 'إنذار', red: 'طرد', sub: 'تبديل', noDetails: 'التفاصيل الدقيقة مش متاحة للماتش ده من المصدر', scores: 'النتائج', updated: 'آخر تحديث', scoresData: 'بيانات النتائج:', scoresDelay: 'قد تتأخر قليلًا', noScores: 'النتائج مش متاحة دلوقتي، بنحاول تاني كل دقيقة', today: 'اليوم', tomorrow: 'غدًا', yesterday: 'أمس', allSports: 'كل الألعاب', football: 'كرة قدم', basketball: 'كرة سلة', allLeagues: 'كل البطولات', tzNote: 'كل المواعيد بالتوقيت المحلي لجهازك', noMatchesDay: 'مصادرنا الحالية مفيهاش مباريات لليوم ده. ده مش معناه إن مفيش مباريات', moreMatches: 'ماتش كمان', matchesToday: 'ماتش', nextMatch: 'أقرب ماتش', hubScope: 'تغطية جزئية: الدوريات الكبرى وأبرز ما توفره مصادر مجانية، مش كل مباريات العالم', tapForDetails: 'دوس على أي ماتش للتفاصيل', reactions: 'التفاعلات', rxLike: 'أعجبني', rxLove: 'أحببته', rxFire: 'نار', mStats: 'الإحصائيات', xDetails: 'التفاصيل', xIn: 'دخل', xOut: 'خرج', xEvents: 'مجريات', xTop: 'الأبرز', xAll: 'عرض الكل', xFT: 'نهاية المباراة', xHT: 'الشوط الأول', xInfo: 'معلومات المباراة', xComp: 'البطولة', xKick: 'الموعد', mLineups: 'التشكيل', mSubs: 'البدلاء', mTable: 'الترتيب', hT: 'ن.ش', pld: 'لعب', gdl: 'فارق', ptsl: 'نقاط' },
+  en: { backup: 'Backup', restore: 'Restore', brand: 'Modarraj', tagline: 'Ideas. Play. Perspective.', home: 'Home', categories: 'Categories', manage: 'Manage', all: 'All', search: 'Search articles', read: 'Read story', by: 'By', comments: 'Comments', addComment: 'Add a comment',
+    subject: 'Subject', body: 'Comment', author: 'Name', email: 'Email', send: 'Send', noComments: 'No comments yet', newArticle: 'New article', title: 'Title', subtitle: 'Subtitle', category: 'Category', text: 'Body', image: 'Cover', save: 'Save', cancel: 'Cancel', edit: 'Edit', delete: 'Delete',
+    confirm: 'Are you sure?', empty: 'No articles', newCategory: 'New category', nameAr: 'Arabic name', nameEn: 'English name', add: 'Add', back: 'Back', articles: 'Articles', min: 'min read', required: 'Title and body are required', local: 'Content is stored on your device. There is no server', notFound: 'Article not found', catInUse: 'Category has articles, move them first', badFile: 'Invalid file', commentRequired: 'Name and comment are required', featured: 'Cover story', latest: 'Latest stories', live: 'LIVE', ft: 'FT', matchCenter: 'Match Center', goal: 'Goal', yellow: 'Yellow card', red: 'Red card', sub: 'Substitution', noDetails: 'Minute-by-minute details are not available for this match from the source', scores: 'Scores', updated: 'Updated', scoresData: 'Scores data:', scoresDelay: 'may be delayed', noScores: 'Scores are unavailable right now, retrying every minute', today: 'Today', tomorrow: 'Tomorrow', yesterday: 'Yesterday', allSports: 'All sports', football: 'Football', basketball: 'Basketball', allLeagues: 'All leagues', tzNote: 'All times in your device local time', noMatchesDay: 'Our current sources list no matches for this day. That does not mean none are played', moreMatches: 'more matches', matchesToday: 'matches', nextMatch: 'Next up', hubScope: 'Partial coverage: major leagues plus what free sources provide, not every match in the world', tapForDetails: 'Tap any match for details', reactions: 'Reactions', rxLike: 'Like', rxLove: 'Love', rxFire: 'Fire', mStats: 'Statistics', xDetails: 'Details', xIn: 'In', xOut: 'Out', xEvents: 'Events', xTop: 'Highlights', xAll: 'All', xFT: 'Full time', xHT: 'Half time', xInfo: 'Match info', xComp: 'Competition', xKick: 'Kick-off', mLineups: 'Lineups', mSubs: 'Substitutes', mTable: 'Table', hT: 'HT', pld: 'P', gdl: 'GD', ptsl: 'Pts' },
+};
+export type Dict = typeof dict.ar;

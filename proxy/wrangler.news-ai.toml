@@ -1,0 +1,14 @@
+name = "REDACTED_RUNTIME_VALUE"
+main = "news-ai-worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "NEWS"
+id = "REDACTED_RUNTIME_VALUE"
+
+[triggers]
+crons = ["*/5 * * * *"]

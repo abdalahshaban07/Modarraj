@@ -1,0 +1,11 @@
+name = "REDACTED_RUNTIME_VALUE"
+main = "ajel-worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "NEWS"
+id = "REDACTED_RUNTIME_VALUE"
+
+[triggers]
+crons = ["*/5 * * * *"]

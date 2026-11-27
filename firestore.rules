@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Publishing scope (user decision, 2026-11-25): only the site owner writes posts.
+    // Visitors may comment and react only. The owner is recognized by their verified
+    // Google account email (Firebase verifies it for the Google provider), so no
+    // per-project UID bootstrap is needed.
+    function ownerEmail() { return 'abdalahshaban129@gmail.com'; }
+    function signedIn() { return request.auth != null; }
+    function owner() {
+      return signedIn()
+        && request.auth.token.email == ownerEmail()
+        && request.auth.token.email_verified == true;
+    }
+    function str(v, max) { return v is string && v.size() <= max; }
+
+    match /articles/{id} {
+      allow read: if true;
+      allow create: if owner() && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['title', 'subtitle', 'category', 'body', 'author', 'authorUid', 'at', 'image'])
+        && str(request.resource.data.title, 200) && request.resource.data.title.size() > 0
+        && str(request.resource.data.subtitle, 300) && str(request.resource.data.category, 60)
+        && str(request.resource.data.body, 20000) && request.resource.data.body.size() > 0
+        && str(request.resource.data.author, 80) && request.resource.data.at is number
+        && request.resource.data.image in ['court', 'football', 'locker', 'lane', 'worlds'];
+      allow update: if owner() && resource.data.authorUid == request.auth.uid
+        && request.resource.data.authorUid == resource.data.authorUid
+        && request.resource.data.keys().hasOnly(['title', 'subtitle', 'category', 'body', 'author', 'authorUid', 'at', 'image'])
+        && str(request.resource.data.title, 200) && request.resource.data.title.size() > 0
+        && str(request.resource.data.subtitle, 300) && str(request.resource.data.category, 60)
+        && str(request.resource.data.body, 20000) && request.resource.data.body.size() > 0
+        && str(request.resource.data.author, 80)
+        && request.resource.data.image in ['court', 'football', 'locker', 'lane', 'worlds'];
+      allow delete: if owner();
+
+      match /comments/{cid} {
+        allow read: if true;
+        // Any visitor (anonymous session included) comments as themselves.
+        allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['subject', 'body', 'author', 'uid', 'at'])
+          && str(request.resource.data.subject, 120) && str(request.resource.data.author, 80)
+          && str(request.resource.data.body, 2000) && request.resource.data.body.size() > 0 && request.resource.data.author.size() > 0
+          && request.resource.data.at is number;
+        // Email addresses are deliberately not stored in the shared database.
+        // Comment moderation (delete) is owner-only; visitors cannot delete.
+        allow delete: if owner();
+      }
+
+      // One reaction per visitor per article: the document id is the visitor's uid,
+      // so nobody can react as or instead of someone else.
+      match /reactions/{ruid} {
+        allow read: if true;
+        allow create, update: if signedIn() && ruid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['kind', 'at'])
+          && request.resource.data.kind in ['like', 'love', 'fire']
+          && request.resource.data.at is number;
+        allow delete: if signedIn() && ruid == request.auth.uid;
+      }
+    }
+    match /{path=**}/comments/{cid} { allow read: if true; }
+    match /{path=**}/reactions/{ruid} { allow read: if true; }
+
+    match /categories/{id} {
+      allow read: if true;
+      allow create: if owner() && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ar', 'en', 'createdBy'])
+        && str(request.resource.data.ar, 60) && str(request.resource.data.en, 60)
+        && request.resource.data.ar.size() > 0 && request.resource.data.en.size() > 0;
+      allow delete: if owner();
+    }
+  }
+}
